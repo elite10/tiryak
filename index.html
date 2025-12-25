@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiryak | Art Numérique & Design Heritage</title>
+    <meta name="description"
+        content="Tiryak - L'harmonie entre l'héritage traditionnel et le design numérique moderne. Découvrez nos projets d'art numérique et de design premium.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+Arabic:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #D4AF37;
+            /* Gold */
+            --primary-dark: #AA8B2E;
+            --bg-dark: #0a0a0b;
+            --bg-card: #161618;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #064e3b;
+            /* Emerald */
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .light-mode {
+            --bg-dark: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --glass: rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 11, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- Tooltip Styles --- */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1002;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: -40px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, rgba(6, 78, 59, 0.15) 0%, rgba(10, 10, 11, 1) 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, var(--primary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 1.1s;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* --- Projects Grid --- */
+        .section-title {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 40px 8%;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            background: #1a1a1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Custom X (Twitter) Icon Style */
+        .x-icon {
+            font-weight: 900;
+            font-style: normal;
+            font-family: Arial, sans-serif;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 8% 40px;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .social-icon {
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            width: 120px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+            position: relative;
+            z-index: 1;
+            mix-blend-mode: lighten;
+        }
+
+        footer>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Language Swapper --- */
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            padding: 10px;
+            min-width: 120px;
+            z-index: 1001;
+        }
+
+        .lang-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 8px 15px;
+            transition: var(--transition);
+            border-radius: 5px;
+        }
+
+        .lang-menu a:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .show {
+            display: flex;
+        }
+
+        /* Floating Back to Top */
+        #scrollTop {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #000;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        #scrollTop:hover {
+            transform: scale(1.1);
+        }
+
+        [data-i18n] {
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+
+<body id="mainBody">
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Tiryak</a>
+        <div class="nav-actions">
+            <div class="lang-dropdown">
+                <button class="action-btn" onclick="toggleLang()" data-i18n-tooltip="tooltip_lang"
+                    data-tooltip="Langues">
+                    <i class="fas fa-globe"></i>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <a href="javascript:void(0)" onclick="setLanguage('ar')">العربية</a>
+                    <a href="javascript:void(0)" onclick="setLanguage('fr')">Français</a>
+                    <a href="javascript:void(0)" onclick="setLanguage('en')">English</a>
+                </div>
+            </div>
+            <button class="action-btn" onclick="toggleTheme()" data-i18n-tooltip="tooltip_theme"
+                data-tooltip="Mode Éclairage/Sombre">
+                <i class="fas fa-adjust"></i>
+            </button>
+            <a href="login.html" class="action-btn" data-i18n-tooltip="tooltip_user" data-tooltip="Espace Membre">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 id="heroTitle" data-i18n="hero_title">L'Héritage rencontre le Futur</h1>
+        <p id="heroSubtitle" data-i18n="hero_subtitle">Expertise en art numérique, branding de luxe et solutions
+            technologiques innovantes ancrées dans la tradition.</p>
+        <div class="cta-group">
+            <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Découvrir</a>
+            <a href="mailto:tiryak73@gmail.com" class="btn btn-outline" data-i18n="cta_contact">Contact</a>
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section id="projects">
+        <div class="section-title">
+            <h2 style="font-size: 2.5rem; color: var(--primary);" data-i18n="projects_title">Nos Réalisations</h2>
+        </div>
+        <div class="projects-grid">
+            <!-- Al-Tiryak Card -->
+            <div class="project-card">
+                <a href="al-tiryak.html" style="text-decoration: none; color: inherit;">
+                    <div class="card-img">
+                        <img src="logo_tiryak_new.png" alt="Al-Tiryak Project"
+                            style="width: 60%; height: auto; object-fit: contain; mix-blend-mode: lighten;">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="proj1_title">Projet Al-Tiryak</h3>
+                        <p data-i18n="proj1_desc">Une plateforme complète alliant identité visuelle forte et outils
+                            numériques modernes pour la valorisation du patrimoine.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Branding Card -->
+            <div class="project-card">
+                <div class="card-img">
+                    <img src="branding_mask.png" alt="Branding Traditionnel"
+                        style="width: 60%; height: auto; object-fit: contain;">
+                </div>
+                <div class="card-content">
+                    <h3 data-i18n="proj2_title">Branding Traditionnel</h3>
+                    <p data-i18n="proj2_desc">Redéfinir les codes visuels des marques locales avec une touche de
+                        modernité internationale.</p>
+                </div>
+            </div>
+
+            <!-- Web Solutions Card -->
+            <div class="project-card">
+                <div class="card-img">
+                    <img src="web_solutions.png" alt="Solutions Web"
+                        style="width: 60%; height: auto; object-fit: contain;">
+                </div>
+                <div class="card-content">
+                    <h3 data-i18n="proj3_title">Solutions Web</h3>
+                    <p data-i18n="proj3_desc">Conception de sites vitrines et applications web sur-mesure pour une
+                        présence en ligne percutante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/zed_e_najet/" class="social-icon" target="_blank"><i
+                    class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/adaya73/" class="social-icon" target="_blank"><i
+                    class="fab fa-linkedin"></i></a>
+            <a href="https://www.facebook.com/Zad.e.najet" class="social-icon" target="_blank"><i
+                    class="fab fa-facebook"></i></a>
+            <a href="https://www.youtube.com/@tiryak-Nzt" class="social-icon" target="_blank"><i
+                    class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@adaya_nzt" class="social-icon" target="_blank"><i
+                    class="fab fa-tiktok"></i></a>
+            <a href="https://www.pinterest.com/sidoadem/" class="social-icon" target="_blank"><i
+                    class="fab fa-pinterest"></i></a>
+            <a href="https://x.com/adaya1981" class="social-icon" target="_blank" title="X (Twitter)"
+                style="text-decoration: none;">
+                <span style="font-weight: 900; font-size: 1.6rem; font-family: Arial, sans-serif;">𝕏</span>
+            </a>
+        </div>
+
+        <a href="mailto:tiryak73@gmail.com" style="text-decoration: none;">
+            <img src="logo_tiryak_new.png" alt="Tiryak Logo" class="footer-logo">
+            <p style="color: var(--primary); font-weight: 600;">tiryak73@gmail.com</p>
+        </a>
+        <p style="color: var(--text-muted); margin-top: 40px; font-size: 0.9rem;">&copy; 2024 Tiryak Portfolio. Powered
+            by Innovation.</p>
+    </footer>
+
+    <!-- Back to Top -->
+    <div id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Language Data
+        const translations = {
+            fr: {
+                hero_title: "L'Héritage rencontre le Futur",
+                hero_subtitle: "Expertise en art numérique, branding de luxe et solutions technologiques innovantes ancrées dans la tradition.",
+                cta_projects: "Découvrir",
+                cta_contact: "Contact",
+                projects_title: "Nos Réalisations",
+                proj1_title: "Projet Al-Tiryak",
+                proj1_desc: "Une plateforme complète alliant identité visuelle forte et outils numériques modernes.",
+                proj2_title: "Branding Traditionnel",
+                proj2_desc: "Redéfinir les codes visuels des marques locales avec une touche de modernité.",
+                proj3_title: "Solutions Web",
+                proj3_desc: "Conception de sites vitrines et applications web sur-mesure.",
+                tooltip_lang: "Changer la langue",
+                tooltip_theme: "Éclairage / Sombre",
+                tooltip_user: "Espace Membre"
+            },
+            en: {
+                hero_title: "Heritage Meets Future",
+                hero_subtitle: "Expertise in digital art, luxury branding, and innovative tech solutions rooted in tradition.",
+                cta_projects: "Discover",
+                cta_contact: "Contact",
+                projects_title: "Our Work",
+                proj1_title: "Al-Tiryak Project",
+                proj1_desc: "A complete platform combining strong visual identity and modern digital tools.",
+                proj2_title: "Traditional Branding",
+                proj2_desc: "Redefining visual codes for local brands with an international modern touch.",
+                proj3_title: "Web Solutions",
+                proj3_desc: "Custom landing pages and web applications for a powerful online presence.",
+                tooltip_lang: "Change Language",
+                tooltip_theme: "Light / Dark Mode",
+                tooltip_user: "Member Area"
+            },
+            ar: {
+                hero_title: "الأصالة تلتقي بالمستقبل",
+                hero_subtitle: "خبرة في الفن الرقمي، الهوية البصرية الفاخرة، والحلول التقنية المبتكرة المترسخة في التراث.",
+                cta_projects: "اكتشف أعمالنا",
+                cta_contact: "تواصل معنا",
+                projects_title: "إنجازاتنا",
+                proj1_title: "مشروع الترياق",
+                proj1_desc: "منصة متكاملة تجمع بين الهوية البصرية القوية والأدوات الرقمية الحديثة.",
+                proj2_title: "الهوية البصرية التراثية",
+                proj2_desc: "إعادة تعريف الرموز البصرية للعلامات التجارية المحلية بلمسة عصرية عالمية.",
+                proj3_title: "الحلول البرمجية",
+                proj3_desc: "تصميم مواقع وتطبيقات ويب مخصصة لحضور رقمي قوي ومؤثر.",
+                tooltip_lang: "تغيير اللغة",
+                tooltip_theme: "إضاءة / تعتيم",
+                tooltip_user: "فضاء الأعضاء"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.style.opacity = 0;
+                setTimeout(() => {
+                    if (translations[lang][key]) {
+                        el.textContent = translations[lang][key];
+                    }
+                    el.style.opacity = 1;
+                }, 300);
+            });
+
+            // Update tooltips
+            const tooltips = document.querySelectorAll('[data-i18n-tooltip]');
+            tooltips.forEach(el => {
+                const key = el.getAttribute('data-i18n-tooltip');
+                if (translations[lang][key]) {
+                    el.setAttribute('data-tooltip', translations[lang][key]);
+                }
+            });
+
+            document.getElementById('langMenu').classList.remove('show');
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        function toggleLang() {
+            document.getElementById('langMenu').classList.toggle('show');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        // Initialize state
+        window.onload = () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'fr';
+            setLanguage(savedLang);
+
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        };
+
+        // Scroll Logic
+        window.onscroll = function () {
+            const btn = document.getElementById("scrollTop");
+            if (document.documentElement.scrollTop > 500) {
+                btn.style.display = "flex";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        // Close dropdown when clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.fa-globe') && !event.target.closest('.action-btn')) {
+                document.getElementById('langMenu').classList.remove('show');
+            }
+        }
+    </script>
+</body>
+
+</html>

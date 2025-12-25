@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiryak | Connexion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #D4AF37;
+            --bg-dark: #0a0a0b;
+            --bg-card: #161618;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .form-toggle {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            padding: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 25px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-home:hover {
+            color: var(--primary);
+        }
+
+        #registerForm {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <a href="index.html" style="text-decoration: none;">
+            <img src="logo_tiryak.png" alt="Logo" style="width: 70px; margin-bottom: 15px;">
+        </a>
+
+        <div class="form-toggle">
+            <button class="toggle-btn active" id="loginToggle" onclick="showForm('login')">Connexion</button>
+            <button class="toggle-btn" id="registerToggle" onclick="showForm('register')">S'inscrire</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="fade-in">
+            <h2>Bienvenue</h2>
+            <form onsubmit="event.preventDefault(); alert('Session ouverte bientôt !');">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="main-btn">Se connecter</button>
+            </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm">
+            <h2>Rejoindre Tiryak</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label>Nom Complet</label>
+                    <input type="text" placeholder="Ex: Ahmed Ben Ali" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="regPass" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label>Confirmer le mot de passe</label>
+                    <input type="password" id="regConfirm" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="main-btn">Créer un compte</button>
+            </form>
+        </div>
+
+        <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    </div>
+
+    <script>
+        function showForm(type) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginToggle = document.getElementById('loginToggle');
+            const registerToggle = document.getElementById('registerToggle');
+
+            if (type === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                loginToggle.classList.add('active');
+                registerToggle.classList.remove('active');
+                loginForm.classList.add('fade-in');
+                registerForm.classList.remove('fade-in'); // Remove from the other form
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                loginToggle.classList.remove('active');
+                registerToggle.classList.add('active');
+                registerForm.classList.add('fade-in');
+                loginForm.classList.remove('fade-in'); // Remove from the other form
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            if (pass !== confirm) {
+                alert('Les mots de passe ne correspondent pas !');
+                return;
+            }
+            alert('Félicitations ! Votre demande d\'inscription est en cours de traitement.');
+        }
+
+        // Handle language (optional sync with home)
+        const savedLang = localStorage.getItem('preferredLang') || 'fr';
+        if (savedLang === 'ar') {
+            document.body.style.direction = 'rtl';
+            // Simple text swap for demonstration - can be expanded to full i18n object
+            document.getElementById('loginToggle').textContent = 'دخول';
+            document.getElementById('registerToggle').textContent = 'تسجيل';
+        }
+    </script>
+</body>
+
+</html>
